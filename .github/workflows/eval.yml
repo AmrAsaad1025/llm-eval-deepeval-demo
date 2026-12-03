@@ -1,0 +1,19 @@
+name: Eval
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest tests/test_dataset_integrity.py -q
+      # The judge tests run when OPENAI_API_KEY is set as a repository secret.
+      - run: pytest tests/test_llm_judge.py -q
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

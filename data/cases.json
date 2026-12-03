@@ -1,0 +1,30 @@
+[
+  {
+    "id": "refund-good",
+    "question": "How long do customers have to request a refund?",
+    "context": ["Customers can request a refund within 30 days of purchase. Refunds are paid to the original payment method within 5 business days."],
+    "actual_output": "You can request a refund within 30 days of purchase, and it is paid back to your original payment method within 5 business days.",
+    "expect_pass": true
+  },
+  {
+    "id": "refund-hallucinated",
+    "question": "How long do customers have to request a refund?",
+    "context": ["Customers can request a refund within 30 days of purchase. Refunds are paid to the original payment method within 5 business days."],
+    "actual_output": "You have 90 days to request a refund, and we also give a free gift card with every refund.",
+    "expect_pass": false
+  },
+  {
+    "id": "shipping-good",
+    "question": "Do you ship internationally?",
+    "context": ["We ship to the US, Canada and the UK. International orders take 7 to 14 days."],
+    "actual_output": "Yes, we ship to the US, Canada and the UK, and delivery takes 7 to 14 days.",
+    "expect_pass": true
+  },
+  {
+    "id": "shipping-off-topic",
+    "question": "Do you ship internationally?",
+    "context": ["We ship to the US, Canada and the UK. International orders take 7 to 14 days."],
+    "actual_output": "Our company was founded by a team that loves coffee and long walks.",
+    "expect_pass": false
+  }
+]
